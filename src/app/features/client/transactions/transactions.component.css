@@ -1,0 +1,6 @@
+.hint { color: var(--color-text-muted); font-size: 13px; margin-top: -6px; margin-bottom: 16px; }
+.filters { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.filters .form-row { margin-bottom: 0; }
+.filters button { padding: 10px 16px; border-radius: 8px; border: none; background: var(--color-primary); color: #fff; font-weight: 600; cursor: pointer; height: 41px; }
+.filters button.ghost { background: #fff; color: var(--color-text-muted); border: 1px solid var(--color-border); }
+.empty { text-align: center; color: var(--color-text-muted); padding: 24px; }

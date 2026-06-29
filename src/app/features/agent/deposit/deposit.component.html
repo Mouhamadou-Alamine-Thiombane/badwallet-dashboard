@@ -1,0 +1,32 @@
+<div class="page">
+  <h2>Dépôt sur un compte client</h2>
+  <p class="hint">Endpoint : POST /api/wallets/&#123;id&#125;/deposit</p>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-row">
+      <label for="phoneNumber">Numéro de téléphone du client</label>
+      <input id="phoneNumber" type="text" formControlName="phoneNumber" placeholder="+221770000001" />
+      <span class="field-error" *ngIf="form.get('phoneNumber')?.touched && form.get('phoneNumber')?.invalid">
+        Numéro requis au format +221XXXXXXXXX.
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="amount">Montant à déposer (XOF)</label>
+      <input id="amount" type="number" formControlName="amount" placeholder="50000" />
+      <span class="field-error" *ngIf="form.get('amount')?.touched && form.get('amount')?.invalid">
+        Montant invalide (minimum 100 XOF, multiple de 100).
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="paymentMethod">Moyen de paiement</label>
+      <select id="paymentMethod" formControlName="paymentMethod">
+        <option value="CREDIT_CARD">Carte bancaire</option>
+        <option value="WALLET_TARGET">Portefeuille</option>
+      </select>
+    </div>
+
+    <app-button type="submit" [loading]="submitting()">Confirmer le dépôt</app-button>
+  </form>
+</div>

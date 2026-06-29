@@ -1,0 +1,6 @@
+.hint { color: var(--color-text-muted); font-size: 13px; margin-top: -6px; margin-bottom: 16px; }
+.empty { text-align: center; color: var(--color-text-muted); padding: 24px; }
+.wallet-details { margin-top: 20px; border-top: 1px solid var(--color-border); padding-top: 16px; }
+.detail-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; border-bottom: 1px dashed var(--color-border); }
+.quick-actions { display: flex; gap: 12px; margin-top: 16px; }
+.quick-actions button { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--color-primary); background: #fff; color: var(--color-primary); font-weight: 600; cursor: pointer; }

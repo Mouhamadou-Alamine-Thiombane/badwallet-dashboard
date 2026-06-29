@@ -1,0 +1,6 @@
+.hint { color: var(--color-text-muted); font-size: 13px; margin-top: -6px; margin-bottom: 16px; }
+.filters { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.filters .form-row { margin-bottom: 0; }
+.checkbox-row label { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--color-text); }
+.filters button { padding: 10px 16px; border-radius: 8px; border: none; background: var(--color-primary); color: #fff; font-weight: 600; cursor: pointer; height: 41px; }
+.empty { text-align: center; color: var(--color-text-muted); padding: 24px; }

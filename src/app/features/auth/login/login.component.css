@@ -1,0 +1,8 @@
+.login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0b5fff 0%, #0a2a6e 100%); }
+.login-card { width: 380px; }
+h1 { color: var(--color-primary); }
+.subtitle { color: var(--color-text-muted); margin-bottom: 20px; }
+.role-switch { display: flex; gap: 8px; margin-bottom: 20px; background: var(--color-bg); border-radius: 8px; padding: 4px; }
+.role-switch button { flex: 1; padding: 8px; border: none; background: transparent; border-radius: 6px; cursor: pointer; font-weight: 600; color: var(--color-text-muted); }
+.role-switch button.active { background: #fff; color: var(--color-primary); box-shadow: var(--shadow-sm); }
+.error-banner { margin-top: 14px; color: var(--color-danger); font-size: 13px; }

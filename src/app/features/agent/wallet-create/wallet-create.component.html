@@ -1,0 +1,47 @@
+<div class="page">
+  <h2>Créer un portefeuille</h2>
+  <p class="hint">Endpoint : POST /api/wallets</p>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-row">
+      <label for="phoneNumber">Numéro de téléphone</label>
+      <input id="phoneNumber" type="text" formControlName="phoneNumber" placeholder="+221779998877" />
+      <span class="field-error" *ngIf="form.get('phoneNumber')?.touched && form.get('phoneNumber')?.invalid">
+        Numéro requis au format +221XXXXXXXXX.
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="client@email.com" />
+      <span class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+        Email valide requis.
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="initialBalance">Solde initial (XOF)</label>
+      <input id="initialBalance" type="number" formControlName="initialBalance" />
+      <span class="field-error" *ngIf="form.get('initialBalance')?.touched && form.get('initialBalance')?.invalid">
+        Montant invalide.
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="code">Code portefeuille</label>
+      <input id="code" type="text" formControlName="code" placeholder="WLT-TEST001" />
+      <span class="field-error" *ngIf="form.get('code')?.touched && form.get('code')?.invalid">
+        Code requis.
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="currency">Devise</label>
+      <select id="currency" formControlName="currency">
+        <option value="XOF">XOF</option>
+      </select>
+    </div>
+
+    <app-button type="submit" [loading]="submitting()">Créer le portefeuille</app-button>
+  </form>
+</div>

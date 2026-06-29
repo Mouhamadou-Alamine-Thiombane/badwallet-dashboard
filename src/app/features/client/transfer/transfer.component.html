@@ -1,0 +1,35 @@
+<div class="page">
+  <h2>Transfert d'argent</h2>
+  <p class="hint">Endpoint : POST /api/wallets/transfer &mdash; Solde disponible : {{ balanceStore.balance() | xof }}</p>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-row">
+      <label for="destination">Numéro du destinataire</label>
+      <input id="destination" type="text" formControlName="destination" placeholder="+221770000002" />
+      <span class="field-error" *ngIf="form.get('destination')?.touched && form.get('destination')?.hasError('invalidPhone')">
+        Format attendu : +221 suivi de 9 chiffres.
+      </span>
+      <span class="field-error" *ngIf="form.hasError('sameAsSender') && form.get('destination')?.touched">
+        Le destinataire doit être différent de votre propre numéro.
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="amount">Montant (XOF)</label>
+      <input id="amount" type="number" formControlName="amount" placeholder="2000" />
+      <span class="field-error" *ngIf="form.get('amount')?.touched && form.get('amount')?.invalid">
+        Montant invalide (minimum 100 XOF, multiple de 100).
+      </span>
+      <span class="field-error" *ngIf="form.hasError('insufficientBalance') && form.get('amount')?.touched">
+        Fonds insuffisants pour ce transfert.
+      </span>
+    </div>
+
+    <div class="form-row">
+      <label for="description">Motif (optionnel)</label>
+      <textarea id="description" formControlName="description" rows="2" maxlength="100"></textarea>
+    </div>
+
+    <app-button type="submit" [loading]="submitting()">Envoyer</app-button>
+  </form>
+</div>

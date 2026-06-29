@@ -1,0 +1,45 @@
+<div class="page">
+  <h2>Historique des transactions</h2>
+  <p class="hint">Endpoint : GET /api/wallets/&#123;phone&#125;/transactions</p>
+
+  <div class="card">
+    <div class="filters">
+      <div class="form-row">
+        <label for="dateFrom">Du</label>
+        <input id="dateFrom" type="date" [(ngModel)]="dateFrom" />
+      </div>
+      <div class="form-row">
+        <label for="dateTo">Au</label>
+        <input id="dateTo" type="date" [(ngModel)]="dateTo" />
+      </div>
+      <div class="form-row">
+        <label for="type">Type</label>
+        <select id="type" [(ngModel)]="type">
+          <option *ngFor="let opt of typeOptions" [value]="opt.value">{{ opt.label }}</option>
+        </select>
+      </div>
+      <button type="button" (click)="applyFilters()">Filtrer</button>
+      <button type="button" class="ghost" (click)="resetFilters()">Réinitialiser</button>
+    </div>
+
+    <app-loader *ngIf="store.loading()" mode="skeleton" [skeletonRows]="6"></app-loader>
+
+    <table class="table" *ngIf="!store.loading()">
+      <thead>
+        <tr><th>Date</th><th>Type</th><th>Montant</th><th>Frais</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tx of store.transactions()">
+          <td>{{ tx.date | dateFormat }}</td>
+          <td>{{ tx.type | transactionType }}</td>
+          <td>{{ tx.amount | xof }}</td>
+          <td>{{ tx.fee ? (tx.fee | xof) : '—' }}</td>
+          <td>{{ tx.description || tx.counterpartPhone || '—' }}</td>
+        </tr>
+        <tr *ngIf="store.transactions().length === 0">
+          <td colspan="5" class="empty">Aucune transaction pour ces filtres.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

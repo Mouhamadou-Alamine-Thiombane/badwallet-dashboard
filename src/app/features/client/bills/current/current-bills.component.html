@@ -1,0 +1,47 @@
+<div class="page">
+  <h2>Factures impayées du mois</h2>
+  <p class="hint">Endpoint : GET /api/external/factures/&#123;code&#125;/current?unite=...</p>
+
+  <div class="card">
+    <div class="filters">
+      <label for="provider">Fournisseur</label>
+      <select id="provider" [ngModel]="selectedProvider()" (ngModelChange)="onProviderChange($event)">
+        <option value="">Tous</option>
+        <option *ngFor="let p of providers" [value]="p">{{ p }}</option>
+      </select>
+    </div>
+
+    <app-loader *ngIf="loading()" mode="skeleton" [skeletonRows]="4"></app-loader>
+
+    <table class="table" *ngIf="!loading()">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Référence</th>
+          <th>Fournisseur</th>
+          <th>Montant</th>
+          <th>Échéance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let facture of factures()">
+          <td><input type="checkbox" [checked]="isSelected(facture.reference)" (change)="toggle(facture.reference)" /></td>
+          <td>{{ facture.reference }}</td>
+          <td>{{ facture.unite }}</td>
+          <td>{{ facture.amount | xof }}</td>
+          <td>{{ facture.dueDate | dateFormat }}</td>
+        </tr>
+        <tr *ngIf="factures().length === 0">
+          <td colspan="5" class="empty">Aucune facture impayée pour le moment.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pay-bar" *ngIf="factures().length > 0">
+      <span>Total sélectionné : <strong>{{ totalSelected() | xof }}</strong></span>
+      <button type="button" [disabled]="totalSelected() === 0 || paying()" (click)="payerSelection()">
+        {{ paying() ? 'Paiement en cours…' : 'Payer la sélection' }}
+      </button>
+    </div>
+  </div>
+</div>

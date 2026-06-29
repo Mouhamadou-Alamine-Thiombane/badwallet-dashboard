@@ -1,0 +1,36 @@
+<div class="page">
+  <h2>Liste des portefeuilles</h2>
+  <p class="hint">Endpoint : GET /api/wallets?page={{ page() }}&amp;size={{ pageSize }}</p>
+
+  <div class="card">
+    <app-loader *ngIf="loading()" mode="skeleton" [skeletonRows]="6"></app-loader>
+
+    <table class="table" *ngIf="!loading()">
+      <thead>
+        <tr>
+          <th>Téléphone</th>
+          <th>Email</th>
+          <th>Code</th>
+          <th>Solde</th>
+          <th>Devise</th>
+          <th>Créé le</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let wallet of wallets()" appHighlight>
+          <td>{{ wallet.phoneNumber | phone }}</td>
+          <td>{{ wallet.email }}</td>
+          <td>{{ wallet.code }}</td>
+          <td>{{ wallet.balance | xof }}</td>
+          <td>{{ wallet.currency }}</td>
+          <td>{{ wallet.createdAt | dateFormat }}</td>
+        </tr>
+        <tr *ngIf="wallets().length === 0">
+          <td colspan="6" class="empty">Aucun portefeuille trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <app-pagination [currentPage]="page()" [totalPages]="totalPages()" (pageChange)="onPageChange($event)"></app-pagination>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="page">
+  <h2>Recherche client</h2>
+  <p class="hint">Endpoint : GET /api/wallets/&#123;phone&#125;</p>
+
+  <div class="card">
+    <app-search-bar placeholder="+221770000003" (search)="search($event)"></app-search-bar>
+
+    <app-loader *ngIf="loading()"></app-loader>
+
+    <p class="empty" *ngIf="notFound()">Aucun portefeuille trouvé pour ce numéro.</p>
+
+    <div class="wallet-details" *ngIf="wallet() as w">
+      <div class="detail-row"><span>Téléphone</span><strong>{{ w.phoneNumber | phone }}</strong></div>
+      <div class="detail-row"><span>Email</span><strong>{{ w.email }}</strong></div>
+      <div class="detail-row"><span>Code</span><strong>{{ w.code }}</strong></div>
+      <div class="detail-row"><span>Solde</span><strong>{{ w.balance | xof }}</strong></div>
+      <div class="detail-row"><span>Devise</span><strong>{{ w.currency }}</strong></div>
+      <div class="detail-row"><span>Créé le</span><strong>{{ w.createdAt | dateFormat }}</strong></div>
+
+      <div class="quick-actions">
+        <button type="button" (click)="goToDeposit()">Déposer sur ce compte</button>
+        <button type="button" (click)="goToWithdraw()">Effectuer un retrait</button>
+      </div>
+    </div>
+  </div>
+</div>

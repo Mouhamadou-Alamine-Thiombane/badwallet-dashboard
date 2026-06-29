@@ -1,0 +1,40 @@
+<div class="login-screen">
+  <div class="login-card card">
+    <h1>BadWallet</h1>
+    <p class="subtitle">Connectez-vous à votre espace</p>
+
+    <div class="role-switch">
+      <button type="button" [class.active]="role() === 'client'" (click)="selectRole('client')">Client</button>
+      <button type="button" [class.active]="role() === 'agent'" (click)="selectRole('agent')">Agent de guichet</button>
+    </div>
+
+    <form *ngIf="role() === 'client'" [formGroup]="clientForm" (ngSubmit)="submit()">
+      <div class="form-row">
+        <label for="phone">Numéro de téléphone</label>
+        <input id="phone" type="text" formControlName="phone" placeholder="+221770000001" />
+        <span class="field-error" *ngIf="clientForm.get('phone')?.touched && clientForm.get('phone')?.hasError('required')">
+          Le numéro est requis.
+        </span>
+        <span class="field-error" *ngIf="clientForm.get('phone')?.touched && clientForm.get('phone')?.hasError('invalidPhone')">
+          Format attendu : +221 suivi de 9 chiffres.
+        </span>
+      </div>
+
+      <app-button type="submit" [loading]="submitting()">Se connecter</app-button>
+    </form>
+
+    <form *ngIf="role() === 'agent'" [formGroup]="agentForm" (ngSubmit)="submit()">
+      <div class="form-row">
+        <label for="agentId">Identifiant agent</label>
+        <input id="agentId" type="text" formControlName="agentId" placeholder="AGT-001" />
+        <span class="field-error" *ngIf="agentForm.get('agentId')?.touched && agentForm.get('agentId')?.hasError('required')">
+          L'identifiant est requis.
+        </span>
+      </div>
+
+      <app-button type="submit" [loading]="submitting()">Se connecter</app-button>
+    </form>
+
+    <p class="error-banner" *ngIf="errorMessage()">{{ errorMessage() }}</p>
+  </div>
+</div>

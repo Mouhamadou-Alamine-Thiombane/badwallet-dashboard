@@ -1,0 +1,48 @@
+<div class="page">
+  <h2>Historique des paiements de factures</h2>
+  <p class="hint">Endpoint : GET /api/external/factures/&#123;code&#125;/periode?debut=&amp;fin=</p>
+
+  <div class="card">
+    <div class="filters">
+      <div class="form-row">
+        <label for="debut">Du</label>
+        <input id="debut" type="date" [ngModel]="debut()" (ngModelChange)="debut.set($event)" />
+      </div>
+      <div class="form-row">
+        <label for="fin">Au</label>
+        <input id="fin" type="date" [ngModel]="fin()" (ngModelChange)="fin.set($event)" />
+      </div>
+      <div class="form-row checkbox-row">
+        <label>
+          <input type="checkbox" [ngModel]="onlyPaid()" (ngModelChange)="onlyPaid.set($event)" />
+          Payées uniquement
+        </label>
+      </div>
+      <button type="button" (click)="load()">Filtrer</button>
+    </div>
+
+    <app-loader *ngIf="loading()" mode="skeleton" [skeletonRows]="4"></app-loader>
+
+    <table class="table" *ngIf="!loading()">
+      <thead>
+        <tr><th>Référence</th><th>Fournisseur</th><th>Montant</th><th>Échéance</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let facture of filtered()">
+          <td>{{ facture.reference }}</td>
+          <td>{{ facture.unite }}</td>
+          <td>{{ facture.amount | xof }}</td>
+          <td>{{ facture.dueDate | dateFormat }}</td>
+          <td>
+            <span class="badge" [class.badge-success]="facture.status === 'PAID'" [class.badge-neutral]="facture.status !== 'PAID'">
+              {{ facture.status === 'PAID' ? 'Payée' : 'Impayée' }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="filtered().length === 0">
+          <td colspan="5" class="empty">Aucune facture sur cette période.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

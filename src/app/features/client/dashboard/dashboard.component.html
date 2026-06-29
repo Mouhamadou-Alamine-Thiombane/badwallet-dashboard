@@ -1,0 +1,43 @@
+<div class="page">
+  <h2>Tableau de bord</h2>
+
+  <div class="dashboard-grid">
+    <div class="card balance-card">
+      <span class="label">Solde actuel</span>
+      <h1>{{ balanceStore.balance() | xof }}</h1>
+      <div class="shortcuts">
+        <a routerLink="/client/transfer">Transférer</a>
+        <a routerLink="/client/bills/current">Payer une facture</a>
+        <a routerLink="/client/transactions">Historique</a>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <h3>Revenus &amp; Dépenses</h3>
+      <app-loader *ngIf="transactionsStore.loading()"></app-loader>
+      <app-income-expense-chart
+        *ngIf="!transactionsStore.loading()"
+        [transactions]="transactionsStore.transactions()"
+      ></app-income-expense-chart>
+    </div>
+  </div>
+
+  <div class="card recent-card">
+    <h3>Dernières transactions</h3>
+    <table class="table">
+      <thead>
+        <tr><th>Date</th><th>Type</th><th>Montant</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tx of recentTransactions()">
+          <td>{{ tx.date | dateFormat }}</td>
+          <td>{{ tx.type | transactionType }}</td>
+          <td>{{ tx.amount | xof }}</td>
+        </tr>
+        <tr *ngIf="recentTransactions().length === 0">
+          <td colspan="3" class="empty">Aucune transaction récente.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
